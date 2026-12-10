@@ -333,6 +333,59 @@ const STACK_GROUPS = [
   },
 ];
 
+const HERO_STACK_LOGOS = [
+  {
+    name: 'Claude',
+    category: 'AI Systems',
+    svg: '<svg class="hero-stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>',
+  },
+  {
+    name: 'ChatGPT',
+    category: 'AI Systems',
+    svg: '<svg class="hero-stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.5 20.2 7.2 20.2 16.8 12 21.5 3.8 16.8 3.8 7.2"/><circle cx="12" cy="12" r="3.2"/></svg>',
+  },
+  {
+    name: 'Google AI Studio',
+    category: 'AI Systems',
+    svg: '<svg class="hero-stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 14.6 9.4 21.5 12 14.6 14.6 12 21.5 9.4 14.6 2.5 12 9.4 9.4Z"/></svg>',
+  },
+  {
+    name: 'Make.com',
+    category: 'Workflow Automation',
+    svg: '<svg class="hero-stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="4.2" height="12" rx="1.2" transform="rotate(-12 5.1 12)"/><rect x="9.8" y="6" width="4.2" height="12" rx="1.2"/><rect x="16.6" y="6" width="4.2" height="12" rx="1.2"/></svg>',
+  },
+  {
+    name: 'Salesforce',
+    category: 'CRM',
+    svg: '<svg class="hero-stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 18h9.8a4.2 4.2 0 0 0 .6-8.35 5.5 5.5 0 0 0-10.5-1.35A4.4 4.4 0 0 0 7.5 18Z"/></svg>',
+  },
+  {
+    name: 'HubSpot',
+    category: 'CRM',
+    svg: '<svg class="hero-stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><circle cx="19" cy="6.5" r="1.8"/><circle cx="18.5" cy="18" r="1.8"/><circle cx="5.5" cy="12" r="1.8"/><line x1="14.6" y1="9.8" x2="17.5" y2="7.7"/><line x1="14.5" y1="14.4" x2="17" y2="16.8"/><line x1="8.6" y1="12" x2="7.3" y2="12"/></svg>',
+  },
+  {
+    name: 'LinkedIn Sales Navigator',
+    category: 'Sales & Outbound',
+    svg: '<svg class="hero-stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><polygon points="15.5 8.5 13.6 13.6 8.5 15.5 10.4 10.4 15.5 8.5"/></svg>',
+  },
+  {
+    name: 'GA4',
+    category: 'Data Analytics',
+    svg: '<svg class="hero-stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="19" x2="6" y2="14"/><line x1="12" y1="19" x2="12" y2="9.5"/><line x1="18" y1="19" x2="18" y2="5"/></svg>',
+  },
+  {
+    name: 'Power BI',
+    category: 'Data Analytics',
+    svg: '<svg class="hero-stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.8" height="7" rx="0.9"/><rect x="10.1" y="9" width="3.8" height="11" rx="0.9"/><rect x="16.2" y="4.5" width="3.8" height="15.5" rx="0.9"/></svg>',
+  },
+  {
+    name: 'Python & Pandas',
+    category: 'Data Analytics',
+    svg: '<svg class="hero-stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5V5a2 2 0 0 1 2-2h2.5a2.5 2.5 0 0 1 2.5 2.5V10a2 2 0 0 1-2 2H9a2 2 0 0 0-2 2v4.5A2.5 2.5 0 0 0 9.5 21H12a2 2 0 0 0 2-2v-1.5"/><circle cx="11" cy="6" r="0.6" fill="currentColor"/><circle cx="13" cy="18" r="0.6" fill="currentColor"/></svg>',
+  },
+];
+
 const MISSION_STATEMENT =
   'To turn customer relationships, market signals, and GTM systems into measurable revenue—combining account expansion and outbound execution with practical AI and workflow automation.';
 
@@ -816,6 +869,33 @@ function setupHeadshotFallback() {
 }
 
 /* --------------------------------------------------------------------------
+   Hero Infinite Tech Stack Marquee
+   -------------------------------------------------------------------------- */
+
+function renderHeroStackMarquee() {
+  const track = document.getElementById('hero-stack-marquee');
+  if (!track) return;
+
+  const itemsHtml = HERO_STACK_LOGOS.map(
+    (tool) => `
+      <li class="hero-stack-item" title="${escapeHtml(tool.name)} · ${escapeHtml(tool.category)}">
+        ${tool.svg}
+        <span class="hero-stack-name">${escapeHtml(tool.name)}</span>
+      </li>
+    `,
+  ).join('');
+
+  track.innerHTML = `
+    <ul class="hero-stack-list" aria-label="Core technology stack">
+      ${itemsHtml}
+    </ul>
+    <ul class="hero-stack-list hero-stack-list-clone" aria-hidden="true">
+      ${itemsHtml}
+    </ul>
+  `;
+}
+
+/* --------------------------------------------------------------------------
    Hero Eyebrow Ping-Pong Horizontal Glide
    -------------------------------------------------------------------------- */
 
@@ -1152,6 +1232,7 @@ function init() {
 
   setupMobileMenu();
   setupHeadshotFallback();
+  renderHeroStackMarquee();
   updateHeroEyebrowGlide();
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(updateHeroEyebrowGlide).catch(() => {});
