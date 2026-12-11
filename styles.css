@@ -484,7 +484,7 @@ button {
 @media (min-width: 1024px) {
   .hero-main-grid {
     gap: 3rem;
-    align-items: stretch;
+    align-items: center;
   }
 
   .hero-copy-col {
@@ -650,7 +650,18 @@ button {
   border-radius: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background-color: var(--obsidian-elevated);
-  box-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.65);
+  box-shadow: none;
+  will-change: transform;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+}
+
+.hero-portrait-col:hover .hero-portrait-frame,
+.hero-portrait-frame:hover,
+.hero-portrait-frame:focus-within {
+  transform: translateY(-6px) scale(1.035);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: none;
 }
 
 @media (min-width: 640px) {
@@ -2423,6 +2434,12 @@ button {
 
   .icon-bounce-down {
     animation: none !important;
+  }
+
+  .hero-portrait-col:hover .hero-portrait-frame,
+  .hero-portrait-frame:hover,
+  .hero-portrait-frame:focus-within {
+    transform: none !important;
   }
 
   .case-card.reveal-pending {
